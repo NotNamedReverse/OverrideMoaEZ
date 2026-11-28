@@ -460,8 +460,6 @@ void M5() {
   // lift to score height
   lift::setPosition(-300, 127);
 
-  return;
-
 
   chassis.pid_turn_set(60, 127);
   chassis.pid_wait();
@@ -662,7 +660,96 @@ void solo() {
 }
 
 void skillsNew() {
-  M42();
+  toggleSpinner.move(-127);
+  pros::delay(150);
+
+  toggleSpinner.move(0);
+
+  claw::intake();
+
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(-18, 127);
+  chassis.pid_wait();
+
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  // turn away
+  chassis.pid_turn_set(20, 127);
+  chassis.pid_wait();
+
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(10, 127);
+  chassis.pid_wait();
+
+  claw::stopIntake();
+
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
+
+  // turn to face goal
+  chassis.pid_turn_set(80, 127);
+  chassis.pid_wait();
+
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_until(-6);
+
+  // drop into
+  lift::setPosition(-50, 127);
+
+  pros::delay(800);
+
+  claw::toggleClamp();
+
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  // turn and grab
+  lift::setPosition(20, 127);
+  chassis.pid_turn_set(170, 127);
+  chassis.pid_wait();
+
+  // drive to grab
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  // clamp/grab
+  claw::toggleClamp();
+
+  // lift to score height
+  lift::setPosition(-300, 127);
+
+
+  chassis.pid_turn_set(60, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-10, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(-210, 127);
+
+  pros::delay(400);
+
+  claw::toggleClamp();
+
+  pros::delay(200);
+
+  lift::setPosition(20, 127);
+
+  chassis.pid_drive_set(5, 127);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(110, 127);
+  chassis.pid_wait();
+  
+  return;
 
   // after running our m4 auto; repeatedly matchload then stack
   for (int i = 1; i < 4; i++) {
@@ -703,6 +790,8 @@ void skillsNew() {
   }
 
   // leave to go to parking zone
+
+  
 
   chassis.pid_turn_set(70, 127);
   chassis.pid_wait();

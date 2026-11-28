@@ -58,13 +58,13 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+    {"Skills", skillsNew},
     {"M5", M5},
     {"Solo", solo},
     {"M4W", M4W},
     {"M2+2", M2plus2},
     {"NM3", NM3New},
     {"M4", M42},
-    {"Skills", skillsNew},
     //{"4 NM", fourNM},
     //{"Skills", skills},
     //{"pid-test", pid_tune_auto},
