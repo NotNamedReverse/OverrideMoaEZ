@@ -30,6 +30,8 @@ void skills();
 
 void M4W();
 
+void M2p2();
+void NM2plus2();
 void M2plus2();
 void M42();
 void fourNM();
