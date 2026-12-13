@@ -58,13 +58,13 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+    {"NM2+2", NM2plus2},
+    {"NM3", NM3New},
     {"M2+2", M2p2},
     {"M4W", M4W},
     {"Solo", solo},
     {"M5", M5},
-    {"NM2+2", NM2plus2},
     {"Skills", skillsNew},
-    {"NM3", NM3New},
     {"M4", M42},
     //{"4 NM", fourNM},
     //{"NM2+2", M2plus2},

@@ -1243,6 +1243,8 @@ void NM2plus2() {
   chassis.pid_turn_set(-95, 127);
   chassis.pid_wait();
 
+  chassis.pid_drive_set(50, 127);
+
   return;
 
   chassis.pid_drive_set(8, 127);
