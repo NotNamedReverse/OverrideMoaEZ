@@ -21,6 +21,8 @@ void odom_boomerang_example();
 void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
+void NM3WPI();
+void NewNM2p2();
 
 void M5();
 void solo();
@@ -30,6 +32,8 @@ void skills();
 
 void M4W();
 
+void M2p2();
+void NM2plus2();
 void M2plus2();
 void M42();
 void fourNM();

@@ -392,138 +392,463 @@ void measure_offsets() {
 
 // autos that came with the library ^^^^^^^
 
-// void M5() {
+void NewNM2p2() {
   // unlock spinner; drops preload
-  // toggleSpinner.move(-127);
-  // pros::delay(150);
+  toggleSpinner.move(-127);
+  pros::delay(150);
 
-  // toggleSpinner.move(0);
+  toggleSpinner.move(0);
 
-  // claw::intake();
+  claw::intake();
 
-  // // turn to grab the pin cup on wall
-  // chassis.pid_turn_set(-18, 127);
-  // chassis.pid_wait();
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(18, 127);
+  chassis.pid_wait();
 
-  // // drive into it then clamp
-  // chassis.pid_drive_set(-4, 127);
-  // chassis.pid_wait();
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
 
-  // claw::toggleClamp();
+  claw::toggleClamp();
 
-  // // turn away
-  // chassis.pid_turn_set(20, 127);
-  // chassis.pid_wait();
+  // turn away
+  chassis.pid_turn_set(-20, 127);
+  chassis.pid_wait();
 
-  // // drive away so we can align with the goal
-  // chassis.pid_drive_set(8, 127);
-  // chassis.pid_wait();
-
-  // claw::stopIntake();
-
-  // // lift for placing above preload
-  // lift::setPosition(-200, 127);
-
-  // // turn to face goal
-  // chassis.pid_turn_set(80, 127);
-  // chassis.pid_wait();
-
-  // // drive into goal
-  // chassis.pid_drive_set(-7, 127);
-  // chassis.pid_wait_until(-6);
-
-  // // drop into
-  // lift::setPosition(-50, 127);
-
-  // pros::delay(800);
-
-  // claw::toggleClamp();
-
-  // // drive back to standing pin/cup
-  // chassis.pid_drive_set(8, 127);
-  // chassis.pid_wait();
-
-  // claw::intake();
-
-  // // turn and grab
-  // lift::setPosition(20, 127);
-  // chassis.pid_turn_set(170, 127);
-  // chassis.pid_wait();
-
-  // // drive to grab
-  // chassis.pid_drive_set(-4, 127);
-  // chassis.pid_wait();
-
-  // // clamp/grab
-  // claw::toggleClamp();
-
-  // // lift to score height
-  // lift::setPosition(-300, 127);
-
-  // //return;
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(9, 127);
+  chassis.pid_wait();
 
 
-  // chassis.pid_turn_set(60, 127);
-  // chassis.pid_wait();
+  
+  claw::stopIntake();
 
-  // chassis.pid_drive_set(-10, 127);
-  // chassis.pid_wait();
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
 
-  // lift::setPosition(-210, 127);
+  // turn to face goal
+  chassis.pid_turn_set(-80, 127);
+  chassis.pid_wait();
 
-  // pros::delay(400);
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_until(-6);
 
-  // claw::toggleClamp();
+  // drop into
+  lift::setPosition(-50, 127);
 
-  // pros::delay(200);
+  pros::delay(800);
 
-  // lift::setPosition(20, 127);
+  claw::toggleClamp();
 
-  // chassis.pid_drive_set(8, 127);
-  // chassis.pid_wait();
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
 
-  // chassis.pid_turn_set(102, 127);
-  // chassis.pid_wait();
+  claw::intake();
 
-  // chassis.pid_drive_set(-24, 127);
-  // chassis.pid_wait_quick();
+  // turn and grab
+  lift::setPosition(20, 127);
+  chassis.pid_turn_set(-170, 127);
+  chassis.pid_wait();
 
-  // claw::toggleClamp();
+  // drive to grab
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
 
-  // chassis.pid_turn_set(-280, 127);
-  // chassis.pid_wait();
 
-//   lift::setPosition(-270, 127);
+  // clamp/grab
+  claw::toggleClamp();
 
-//   chassis.pid_turn_set(22, 127);
-//   chassis.pid_wait();
+  lift::setPosition(-40, 127);
 
-//   chassis.pid_drive_set(-45, 100);
-//   chassis.pid_wait();
+  // drive back
 
-//   lift::setPosition(0, 127);
+  chassis.pid_drive_set(6, 127);
+  chassis.pid_wait();
 
-//   pros::delay(200);
+  // turn to be parallel with wall
+  chassis.pid_turn_set(135, 127);
+  chassis.pid_wait();
 
-//   claw::toggleClamp();
+  // drive to toggle
+  chassis.pid_drive_set(42, 127);
+  chassis.pid_wait();
 
-//   pros::delay(200);
+  // turn to toggle
+  chassis.pid_turn_set(25, 127);
+  chassis.pid_wait();
 
-//   // drive back from final goal
-//   chassis.pid_drive_set(4, 127);
-//   chassis.pid_wait_quick_chain();
+  // drive into toggle
+  chassis.pid_drive_set(-6, 127);
+  chassis.pid_wait();
 
-//   // turn to toggle
-//   chassis.pid_turn_set(-40, 127);
-//   chassis.pid_wait_quick_chain();
+  // drive/pull back
+  chassis.pid_drive_set(12, 127);
+  chassis.pid_wait();
 
-//   // final toggle switch
-//   chassis.pid_drive_set(-20, 127);
+  chassis.pid_turn_set(-42, 127);
+  chassis.pid_wait();
 
-//   chassis.pid_wait_quick();
+  lift::setPosition(-160, 127);
+  chassis.pid_drive_set(-14, 127);
+  chassis.pid_wait();
 
-//   chassis.pid_drive_set(15, 127);
-//  }
+  lift::setPosition(0, 127);
+
+  pros::delay(600);
+
+  claw::toggleClamp();
+}
+
+void NM3WPI() {
+  // unlock spinner; drops preload
+  toggleSpinner.move(-127);
+  pros::delay(150);
+
+  toggleSpinner.move(0);
+
+  claw::intake();
+
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(-18, 127);
+  chassis.pid_wait();
+
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  // turn away
+  chassis.pid_turn_set(20, 127);
+  chassis.pid_wait();
+
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(9, 127);
+  chassis.pid_wait();
+
+  claw::stopIntake();
+
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
+
+  // turn to face goal
+  chassis.pid_turn_set(76, 127);
+  chassis.pid_wait();
+
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_until(-6);
+
+  // drop into
+  lift::setPosition(-50, 127);
+
+  pros::delay(800);
+
+  claw::toggleClamp();
+
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(6, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(0, 127);
+
+  // turn parallel to wall
+  chassis.pid_turn_set(48, 127);
+  chassis.pid_wait();
+
+  // drive to toggle
+  chassis.pid_drive_set(20, 127);
+  chassis.pid_wait();
+
+  // turn to toggle
+  chassis.pid_turn_set(-50, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  // drive out of the toggle
+  chassis.pid_drive_set(16, 127);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(115, 127);
+  chassis.pid_wait();
+
+  // grab middle pin/cup
+
+  claw::intake();
+
+  chassis.pid_drive_set(-10, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  lift::setPosition(-80, 127);
+
+  chassis.pid_turn_set(220, 127);
+}
+
+void M2p2() {
+  // unlock spinner; drops preload
+  toggleSpinner.move(-127);
+  pros::delay(150);
+
+  toggleSpinner.move(0);
+
+  claw::intake();
+
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(-18, 127);
+  chassis.pid_wait();
+
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  // turn away
+  chassis.pid_turn_set(20, 127);
+  chassis.pid_wait();
+
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
+
+  claw::stopIntake();
+
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
+
+  // turn to face goal
+  chassis.pid_turn_set(80, 127);
+  chassis.pid_wait();
+
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_quick();
+
+  // drop into
+  lift::setPosition(-50, 127);
+
+  pros::delay(800);
+
+  claw::toggleClamp();
+
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  // turn and grab
+  lift::setPosition(20, 127);
+  chassis.pid_turn_set(175, 127);
+  chassis.pid_wait();
+
+  // drive to grab
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  // clamp/grab
+  claw::toggleClamp();
+
+  // lift to score height
+  lift::setPosition(-20, 127);
+
+  chassis.pid_turn_set(210, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20, 127);
+  chassis.pid_wait_quick();
+
+  chassis.pid_turn_set(230, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(32, 127);
+  chassis.pid_wait();
+
+  // turn to toggle
+  chassis.pid_turn_set(290, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-6, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(6, 127);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(65, 127);
+  lift::setPosition(-240, 127);
+
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-8, 127);
+  chassis.pid_wait_quick();
+
+  lift::setPosition(-60, 127);
+
+  pros::delay(400);
+
+  claw::toggleClamp();
+
+  chassis.pid_drive_set(6, 127);
+  chassis.pid_wait();
+}
+
+void M5() {
+  // unlock spinner; drops preload
+  toggleSpinner.move(-127);
+  pros::delay(150);
+
+  toggleSpinner.move(0);
+
+  claw::intake();
+
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(-18, 127);
+  chassis.pid_wait();
+
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  // turn away
+  chassis.pid_turn_set(20, 127);
+  chassis.pid_wait();
+
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(9, 127);
+  chassis.pid_wait();
+
+  claw::stopIntake();
+
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
+
+  // turn to face goal
+  chassis.pid_turn_set(80, 127);
+  chassis.pid_wait();
+
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_until(-6);
+
+  // drop into
+  lift::setPosition(-50, 127);
+
+  pros::delay(800);
+
+  claw::toggleClamp();
+
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  // turn and grab
+  lift::setPosition(20, 127);
+  chassis.pid_turn_set(170, 127);
+  chassis.pid_wait();
+
+  // drive to grab
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  // clamp/grab
+  claw::toggleClamp();
+
+  // lift to score height
+  lift::setPosition(-300, 127);
+
+  // turn, drive, and place
+  chassis.pid_turn_set(60, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-10, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(-210, 127);
+
+  pros::delay(400);
+
+  claw::toggleClamp();
+  claw::stopIntake();
+
+  pros::delay(200);
+
+  lift::setPosition(20, 127);
+
+  chassis.pid_drive_set(12, 127);
+  chassis.pid_wait();
+
+  // turn towards the center
+
+  chassis.pid_turn_set(90, 127);
+  chassis.pid_wait();
+
+  // drive towards center
+  chassis.pid_drive_set(-8, 127);
+  chassis.pid_wait_quick_chain();
+
+  // swing super cool towards the toggle
+  chassis.pid_swing_set(ez::LEFT_SWING, 0, 100, 35);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait_quick_chain();
+
+  // turn to the toggle
+  chassis.pid_turn_set(-42, 127);
+  chassis.pid_wait();
+
+  // drive final distance
+  chassis.pid_drive_set(-22, 127);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_drive_set(22, 127);
+  chassis.pid_wait();
+
+  return;
+
+  claw::toggleClamp();
+
+  lift::setPosition(-270, 127);
+
+  chassis.pid_turn_set(22, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-45, 100);
+  chassis.pid_wait();
+
+  lift::setPosition(0, 127);
+
+  pros::delay(200);
+
+  claw::toggleClamp();
+
+  pros::delay(200);
+
+  // drive back from final goal
+  chassis.pid_drive_set(4, 127);
+  chassis.pid_wait_quick_chain();
+
+  // turn to toggle
+  chassis.pid_turn_set(-40, 127);
+  chassis.pid_wait_quick_chain();
+
+  // final toggle switch
+  chassis.pid_drive_set(-20, 127);
+
+  chassis.pid_wait_quick();
+
+  chassis.pid_drive_set(15, 127);
+}
 
 void solo() {
   // unlock spinner; drops preload
@@ -622,7 +947,7 @@ void solo() {
 
   // drive to grab it
   claw::intake();
-  chassis.pid_drive_set(-16, 127);
+  chassis.pid_drive_set(-15, 127);
   chassis.pid_wait_quick();
 
   claw::toggleClamp();
@@ -631,7 +956,7 @@ void solo() {
   chassis.pid_turn_set(24, 127);
   chassis.pid_wait();
 
-  lift::setPosition(-280, 127);
+  lift::setPosition(-300, 127);
 
   // drive to final goal
   chassis.pid_drive_set(-48, 127);
@@ -653,7 +978,7 @@ void solo() {
   chassis.pid_wait_quick_chain();
 
   // turn to toggle
-  chassis.pid_turn_set(-40, 127);
+  chassis.pid_turn_set(-42, 127);
   chassis.pid_wait_quick_chain();
 
   // final toggle switch
@@ -665,7 +990,109 @@ void solo() {
 }
 
 void skillsNew() {
-  M42();
+  M5();
+
+  chassis.pid_turn_set(195, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  chassis.pid_drive_set(-22, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  return;
+
+  toggleSpinner.move(-127);
+  pros::delay(150);
+
+  toggleSpinner.move(0);
+
+  claw::intake();
+
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(-18, 127);
+  chassis.pid_wait();
+
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  // turn away
+  chassis.pid_turn_set(20, 127);
+  chassis.pid_wait();
+
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(10, 127);
+  chassis.pid_wait();
+
+  claw::stopIntake();
+
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
+
+  // turn to face goal
+  chassis.pid_turn_set(80, 127);
+  chassis.pid_wait();
+
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_until(-6);
+
+  // drop into
+  lift::setPosition(-50, 127);
+
+  pros::delay(800);
+
+  claw::toggleClamp();
+
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  // turn and grab
+  lift::setPosition(20, 127);
+  chassis.pid_turn_set(170, 127);
+  chassis.pid_wait();
+
+  // drive to grab
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  // clamp/grab
+  claw::toggleClamp();
+
+  // lift to score height
+  lift::setPosition(-300, 127);
+
+  chassis.pid_turn_set(60, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-10, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(-210, 127);
+
+  pros::delay(400);
+
+  claw::toggleClamp();
+
+  pros::delay(200);
+
+  lift::setPosition(20, 127);
+
+  chassis.pid_drive_set(5, 127);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(110, 127);
+  chassis.pid_wait();
+
+  return;
 
   // after running our m4 auto; repeatedly matchload then stack
   for (int i = 1; i < 4; i++) {
@@ -926,6 +1353,111 @@ void M4W() {
   chassis.pid_wait_quick();
 
   lift::setPosition(10, 127);
+}
+
+void NM2plus2() {
+  // unlock spinner; drops preload
+  toggleSpinner.move(-127);
+  pros::delay(150);
+
+  toggleSpinner.move(0);
+
+  claw::intake();
+
+  // turn to grab the pin cup on wall
+  chassis.pid_turn_set(-18, 127);
+  chassis.pid_wait();
+
+  // drive into it then clamp
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  // turn away
+  chassis.pid_turn_set(20, 127);
+  chassis.pid_wait();
+
+  // drive away so we can align with the goal
+  chassis.pid_drive_set(9, 127);
+  chassis.pid_wait();
+
+  claw::stopIntake();
+
+  // lift for placing above preload
+  lift::setPosition(-200, 127);
+
+  // turn to face goal
+  chassis.pid_turn_set(80, 127);
+  chassis.pid_wait();
+
+  // drive into goal
+  chassis.pid_drive_set(-7, 127);
+  chassis.pid_wait_until(-6);
+
+  // drop into
+  lift::setPosition(-50, 127);
+
+  pros::delay(800);
+
+  claw::toggleClamp();
+
+  // drive back to standing pin/cup
+  chassis.pid_drive_set(6, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(0, 127);
+
+  // turn parallel to wall
+  chassis.pid_turn_set(45, 127);
+  chassis.pid_wait();
+
+  // drive to toggle
+  chassis.pid_drive_set(20, 127);
+  chassis.pid_wait();
+
+  // turn to toggle
+  chassis.pid_turn_set(-45, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  // drive out of the toggle
+  chassis.pid_drive_set(14, 127);
+  chassis.pid_wait();
+
+  // claw::toggleClamp();
+
+  // turn to pin/cup
+  chassis.pid_turn_set(-92, 127);
+  chassis.pid_wait();
+
+  // drive close
+  chassis.pid_drive_set(-16, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  // turn into and push others out of the way
+  chassis.pid_turn_set(-65, 127);
+  chassis.pid_wait();
+
+  // drive to collect
+  chassis.pid_drive_set(-4, 127);
+  chassis.pid_wait();
+
+  claw::toggleClamp();
+
+  chassis.pid_turn_set(-95, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(50, 127);
+
+  return;
+
+  chassis.pid_drive_set(8, 127);
+  chassis.pid_wait();
 }
 
 void M2plus2() {
@@ -1552,122 +2084,4 @@ void NM3() {
   claw::toggleClamp();
 
   chassis.pid_drive_set(10, 127);
-}
-
- void M5(){
-  // unlock spinner; drops preload
-  toggleSpinner.move(-127);
-  pros::delay(150);
-
-  toggleSpinner.move(0);
-
-  claw::intake();
-
-  // turn to grab the pin cup on wall
-  chassis.pid_turn_set(-18, 127);
-  chassis.pid_wait();
-
-  // drive into it then clamp
-  chassis.pid_drive_set(-4, 127);
-  chassis.pid_wait();
-
-  claw::toggleClamp();
-
-  // turn away
-  chassis.pid_turn_set(20, 127);
-  chassis.pid_wait();
-
-  // drive away so we can align with the goal
-  chassis.pid_drive_set(8, 127);
-  chassis.pid_wait();
-
-  claw::stopIntake();
-
-  // lift for placing above preload
-  lift::setPosition(-200, 127);
-
-  // turn to face goal
-  chassis.pid_turn_set(80, 127);
-  chassis.pid_wait();
-
-  // drive into goal
-  chassis.pid_drive_set(-7, 127);
-  chassis.pid_wait_until(-6);
-
-  // drop into
-  lift::setPosition(-50, 127);
-
-  pros::delay(800);
-
-  claw::toggleClamp();
-
-  // drive back to standing pin/cup
-  chassis.pid_drive_set(8, 127);
-  chassis.pid_wait();
-
-  claw::intake();
-
-  // turn and grab
-  lift::setPosition(20, 127);
-  chassis.pid_turn_set(170, 127);
-  chassis.pid_wait();
-
-  // drive to grab
-  chassis.pid_drive_set(-4, 127);
-  chassis.pid_wait();
-
-  // clamp/grab
-  claw::toggleClamp();
-
-  // lift to score height
-  lift::setPosition(-300, 127);
-
-  //return;
-
-
-  chassis.pid_turn_set(60, 127);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-10, 127);
-  chassis.pid_wait();
-
-  lift::setPosition(-210, 127);
-
-  pros::delay(400);
-
-  claw::toggleClamp();
-
-  pros::delay(200);
-
-  lift::setPosition(20, 127);
-
-  chassis.pid_drive_set(8, 127);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(102, 127);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-24, 127);
-  chassis.pid_wait();
-
-  claw::toggleClamp();
-
-
-  lift::setPosition(-310, 127);
-
-
-  chassis.pid_turn_set(-32, 127);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-6, 127);
-  chassis.pid_wait();
-    
-  pros::delay(400);
-
-  claw::toggleClamp();
-  
-  pros::delay(200);
-
-  lift::setPosition(20, 127);
-
 }
