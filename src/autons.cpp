@@ -718,7 +718,7 @@ void M5() {
   claw::toggleClamp();
 
   // turn away
-  chassis.pid_turn_set(20, 127);
+  chassis.pid_turn_set(35, 127);
   chassis.pid_wait();
 
   // drive away so we can align with the goal
@@ -753,7 +753,7 @@ void M5() {
 
   // turn and grab
   lift::setPosition(20, 127);
-  chassis.pid_turn_set(170, 127);
+  chassis.pid_turn_set(175, 127);
   chassis.pid_wait();
 
   // drive to grab
@@ -991,13 +991,13 @@ void solo() {
 
 void skillsNew() {
   M5();
-
+  
+  claw::intake();
+  
   chassis.pid_turn_set(190, 127);
   chassis.pid_wait();
 
-  claw::intake();
-
-  chassis.pid_drive_set(-19, 80);
+  chassis.pid_drive_set(-20, 80);
   chassis.pid_wait_quick();
 
   claw::toggleClamp();
@@ -1040,16 +1040,23 @@ void skillsNew() {
 
   for (int i = 0; i < 1; i++)
   {
-    chassis.pid_drive_set(-8, 127);
+    chassis.pid_drive_set(-10, 127);
     chassis.pid_wait();
 
     claw::toggleClamp();
 
-    chassis.pid_drive_set(10, 127);
+    chassis.pid_drive_set(8, 127);
     chassis.pid_wait();
 
     chassis.pid_turn_set(45, 127);
     chassis.pid_wait();
+
+    lift::setPosition(-360 - (60 * i), 127);
+
+    chassis.pid_drive_set(-24, 100);
+    chassis.pid_wait();
+
+
   }
 
   return;
