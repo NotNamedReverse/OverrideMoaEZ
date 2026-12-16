@@ -731,7 +731,7 @@ void M5() {
   lift::setPosition(-200, 127);
 
   // turn to face goal
-  chassis.pid_turn_set(80, 127);
+  chassis.pid_turn_set(75, 127);
   chassis.pid_wait();
 
   // drive into goal
@@ -808,8 +808,8 @@ void M5() {
   chassis.pid_wait();
 
   // drive final distance
-  chassis.pid_drive_set(-22, 127);
-  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(-24, 80);
+  chassis.pid_wait();
 
   chassis.pid_drive_set(22, 127);
   chassis.pid_wait();
@@ -992,15 +992,65 @@ void solo() {
 void skillsNew() {
   M5();
 
-  chassis.pid_turn_set(195, 127);
+  chassis.pid_turn_set(190, 127);
   chassis.pid_wait();
 
   claw::intake();
 
-  chassis.pid_drive_set(-22, 127);
-  chassis.pid_wait();
+  chassis.pid_drive_set(-19, 80);
+  chassis.pid_wait_quick();
 
   claw::toggleClamp();
+
+  claw::stopIntake();
+
+  pros::delay(600);
+
+  chassis.pid_turn_set(-70, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(-400, 127);
+
+  pros::delay(500);
+
+  chassis.pid_drive_set(-12, 127);
+  chassis.pid_wait();
+
+  lift::setPosition(-300, 127);
+
+  pros::delay(500);
+
+  claw::toggleClamp();
+
+  lift::setPosition(0, 127);
+  
+  chassis.pid_drive_set(6, 127);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(-115, 127);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-45, 127);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(-45, 127);
+  chassis.pid_wait();
+
+  claw::intake();
+
+  for (int i = 0; i < 1; i++)
+  {
+    chassis.pid_drive_set(-8, 127);
+    chassis.pid_wait();
+
+    claw::toggleClamp();
+
+    chassis.pid_drive_set(10, 127);
+    chassis.pid_wait();
+
+    chassis.pid_turn_set(45, 127);
+    chassis.pid_wait();
+  }
 
   return;
 
