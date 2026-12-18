@@ -731,11 +731,11 @@ void M5() {
   lift::setPosition(-200, 127);
 
   // turn to face goal
-  chassis.pid_turn_set(75, 127);
+  chassis.pid_turn_set(77, 127);
   chassis.pid_wait();
 
   // drive into goal
-  chassis.pid_drive_set(-7, 127);
+  chassis.pid_drive_set(-9, 127);
   chassis.pid_wait_until(-6);
 
   // drop into
@@ -994,7 +994,7 @@ void skillsNew() {
   
   claw::intake();
   
-  chassis.pid_turn_set(190, 127);
+  chassis.pid_turn_set(192, 127);
   chassis.pid_wait();
 
   chassis.pid_drive_set(-20, 80);
@@ -1002,11 +1002,11 @@ void skillsNew() {
 
   claw::toggleClamp();
 
-  claw::stopIntake();
-
   pros::delay(600);
 
-  chassis.pid_turn_set(-70, 127);
+  claw::stopIntake();
+
+  chassis.pid_turn_set(-67, 127);
   chassis.pid_wait();
 
   lift::setPosition(-400, 127);
@@ -1045,19 +1045,82 @@ void skillsNew() {
 
     claw::toggleClamp();
 
-    chassis.pid_drive_set(8, 127);
+    chassis.pid_drive_set(9, 127);
     chassis.pid_wait();
 
     chassis.pid_turn_set(45, 127);
     chassis.pid_wait();
 
-    lift::setPosition(-360 - (60 * i), 127);
+    lift::setPosition(-500, 127);
 
-    chassis.pid_drive_set(-24, 100);
+    chassis.pid_drive_set(-26.5,50);
     chassis.pid_wait();
 
+    pros::delay(400);
 
-  }
+     lift::setPosition(-360, 127);
+
+     pros::delay(400);
+
+    claw::toggleClamp();
+    claw::stopIntake();
+
+    pros::delay(400);
+
+    lift::setPosition(0, 127);
+
+    chassis.pid_drive_set(27, 90);
+    chassis.pid_wait();
+
+    chassis.pid_turn_set(-45, 127);
+    chassis.pid_wait();
+
+    claw::intake();
+    
+    chassis.pid_drive_set(-10, 127);
+    chassis.pid_wait();
+
+    claw::toggleClamp();
+
+    pros::delay(600);
+
+    chassis.pid_drive_set(9, 127);
+    chassis.pid_wait();
+
+    chassis.pid_turn_set(45, 127);
+    chassis.pid_wait();
+
+    lift::setPosition(-800, 127);
+
+    chassis.pid_drive_set(-26.5,50);
+    chassis.pid_wait();
+
+    // pros::delay(400);
+
+    // chassis.pid_drive_set(9, 127);
+    // chassis.pid_wait();
+
+    // chassis.pid_turn_set(109, 127);
+    // chassis.pid_wait();
+
+    // lift::setPosition(-80, 127);
+
+    // chassis.pid_drive_set(-17.5 , 127);
+    // chassis.pid_wait();
+
+    // pros::delay(400);
+
+    // lift::setPosition(0, 127);
+
+    // claw::stopIntake();
+
+    // claw::toggleClamp();
+
+    
+
+
+
+  } 
 
   return;
 
