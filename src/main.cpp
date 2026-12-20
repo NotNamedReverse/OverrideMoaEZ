@@ -59,22 +59,24 @@ void initialize() {
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
     // drop preload - same start
-       {"Skills", skillsNew},
-    {"M5", M5},
-    {"Skills", skillsNew},
+      {"M5", M5},
+    {"NM2+2", NewNM2p2},
     {"M2+2", M2p2},
+    {"NM3", NM3WPI},
+    // {"NM3", NM3},
+    // {"M5", M5},
+    {"Skills", skillsNew},
+    // {"NM2+2", NewNM2p2},
     {"M2+2 (OLD)", M2plus2},
-    {"M5", M5},
     {"Solo", solo},
     
     // drop prelaod - other side
-    {"NM2+2", NewNM2p2},
-    {"NM3", NM3WPI},
-    {"NM2+2 (OLD)", NM2plus2},
+    // {"NM2+2", NewNM2p2},
+    // {"NM3", NM3WPI},
+    // {"NM2+2 (OLD)", NM2plus2},
     
     // other
 
-    {"NM3", NM3New},
     {"M4W", M4W},
     {"M4", M42},
 

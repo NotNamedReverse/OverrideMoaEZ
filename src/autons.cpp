@@ -412,7 +412,7 @@ void NewNM2p2() {
   claw::toggleClamp();
 
   // turn away
-  chassis.pid_turn_set(-20, 127);
+  chassis.pid_turn_set(-26, 127);
   chassis.pid_wait();
 
   // drive away so we can align with the goal
@@ -453,7 +453,7 @@ void NewNM2p2() {
   chassis.pid_wait();
 
   // drive to grab
-  chassis.pid_drive_set(-4, 127);
+  chassis.pid_drive_set(-3.5, 127);
   chassis.pid_wait();
 
 
@@ -464,7 +464,7 @@ void NewNM2p2() {
 
   // drive back
 
-  chassis.pid_drive_set(6, 127);
+  chassis.pid_drive_set(7, 127);
   chassis.pid_wait();
 
   // turn to be parallel with wall
@@ -475,19 +475,20 @@ void NewNM2p2() {
   chassis.pid_drive_set(42, 127);
   chassis.pid_wait();
 
+  //was at 25 js changed it to 40 to test
   // turn to toggle
-  chassis.pid_turn_set(25, 127);
+  chassis.pid_turn_set(39, 100);
   chassis.pid_wait();
 
   // drive into toggle
-  chassis.pid_drive_set(-6, 127);
+  chassis.pid_drive_set(-7, 127);
   chassis.pid_wait();
 
   // drive/pull back
   chassis.pid_drive_set(12, 127);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-42, 127);
+  chassis.pid_turn_set(-46,  127);
   chassis.pid_wait();
 
   lift::setPosition(-160, 127);
@@ -580,14 +581,20 @@ void NM3WPI() {
 
   claw::intake();
 
+
   chassis.pid_drive_set(-10, 127);
   chassis.pid_wait();
+  
+  pros::delay(400);
 
   claw::toggleClamp();
 
-  lift::setPosition(-80, 127);
+  // lift::setPosition(-80, 127);
 
   chassis.pid_turn_set(220, 127);
+  pros::delay(800);
+
+  claw::toggleClamp();
 }
 
 void M2p2() {
@@ -731,7 +738,7 @@ void M5() {
   lift::setPosition(-200, 127);
 
   // turn to face goal
-  chassis.pid_turn_set(77, 127);
+  chassis.pid_turn_set(80, 127);
   chassis.pid_wait();
 
   // drive into goal
@@ -767,7 +774,7 @@ void M5() {
   lift::setPosition(-300, 127);
 
   // turn, drive, and place
-  chassis.pid_turn_set(60, 127);
+  chassis.pid_turn_set(66, 127);
   chassis.pid_wait();
 
   chassis.pid_drive_set(-10, 127);
@@ -789,7 +796,7 @@ void M5() {
 
   // turn towards the center
 
-  chassis.pid_turn_set(90, 127);
+  chassis.pid_turn_set(95, 127);
   chassis.pid_wait();
 
   // drive towards center
@@ -804,15 +811,20 @@ void M5() {
   chassis.pid_wait_quick_chain();
 
   // turn to the toggle
-  chassis.pid_turn_set(-42, 127);
+  chassis.pid_turn_set(-49, 127);
   chassis.pid_wait();
 
   // drive final distance
-  chassis.pid_drive_set(-24, 80);
+  chassis.pid_drive_set(-23, 80);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(22, 127);
+  chassis.pid_drive_set(15, 127);
   chassis.pid_wait();
+
+  chassis.pid_turn_set(220, 127);
+  chassis.pid_wait();
+
+   
 
   return;
 
@@ -838,8 +850,9 @@ void M5() {
   chassis.pid_drive_set(4, 127);
   chassis.pid_wait_quick_chain();
 
+  //its at -50
   // turn to toggle
-  chassis.pid_turn_set(-40, 127);
+  chassis.pid_turn_set(-50, 127);
   chassis.pid_wait_quick_chain();
 
   // final toggle switch
@@ -994,7 +1007,7 @@ void skillsNew() {
   
   claw::intake();
   
-  chassis.pid_turn_set(192, 127);
+  chassis.pid_turn_set(191, 127);
   chassis.pid_wait();
 
   chassis.pid_drive_set(-20, 80);
@@ -1069,31 +1082,31 @@ void skillsNew() {
 
     lift::setPosition(0, 127);
 
-    chassis.pid_drive_set(27, 90);
+    chassis.pid_drive_set(15, 90);
     chassis.pid_wait();
 
-    chassis.pid_turn_set(-45, 127);
+    chassis.pid_turn_set(75, 127);
     chassis.pid_wait();
 
     claw::intake();
     
-    chassis.pid_drive_set(-10, 127);
+    chassis.pid_drive_set(-44, 127);
     chassis.pid_wait();
 
-    claw::toggleClamp();
+    // claw::toggleClamp();
 
-    pros::delay(600);
+    // pros::delay(600);
 
-    chassis.pid_drive_set(9, 127);
-    chassis.pid_wait();
+    // chassis.pid_drive_set(9, 127);
+    // chassis.pid_wait();
 
-    chassis.pid_turn_set(45, 127);
-    chassis.pid_wait();
+    // chassis.pid_turn_set(45, 127);
+    // chassis.pid_wait();
 
-    lift::setPosition(-800, 127);
+    // lift::setPosition(-800, 127);
 
-    chassis.pid_drive_set(-26.5,50);
-    chassis.pid_wait();
+    // chassis.pid_drive_set(-26.5,50);
+    // chassis.pid_wait();
 
     // pros::delay(400);
 
